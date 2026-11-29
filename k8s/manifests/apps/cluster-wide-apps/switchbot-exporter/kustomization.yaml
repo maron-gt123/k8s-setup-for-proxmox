@@ -5,3 +5,7 @@ namespace: monitoring
 resources:
   # Switchbot thermometer Exporter
   - https://github.com/maron-gt123/prometheus-switchbot-exporter//k8s_manifests/thermometer?ref=main
+
+patches:
+  # Timezone: Japan
+  - path: thermometer-timezone-patch.yaml

@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: switchbot-thermometer
+spec:
+  template:
+    spec:
+      containers:
+        - name: switchbot-thermometer
+          env:
+            - name: TZ
+              value: Asia/Tokyo

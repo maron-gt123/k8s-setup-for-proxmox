@@ -6,7 +6,7 @@ spec:
   template:
     spec:
       containers:
-        - name: switchbot-thermometer
+        - name: thermometer
           env:
             - name: TZ
               value: Asia/Tokyo

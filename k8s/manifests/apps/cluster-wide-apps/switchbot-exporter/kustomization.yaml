@@ -7,10 +7,14 @@ resources:
   - https://github.com/maron-gt123/prometheus-switchbot-exporter//k8s_manifests/thermometer?ref=main
 
 patches:
-  # Timezone: Japan
-  - path: thermometer-timezone-patch.yaml
-    target:
+  - target:
       group: apps
       version: v1
       kind: Deployment
       name: switchbot-thermometer
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: TZ
+          value: Asia/Tokyo

@@ -5,6 +5,3 @@ namespace: monitoring
 resources:
   # Switchbot thermometer Exporter
   - https://github.com/maron-gt123/prometheus-switchbot-exporter//k8s_manifests/thermometer?ref=main
-
-patches:
-  - path: http://nas.mcnet/k8s/Switchbot/config.yml

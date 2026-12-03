@@ -13,6 +13,13 @@ SNIPPET_TARGET_VOLUME=prox-NFS
 SNIPPET_TARGET_PATH=/mnt/pve/${SNIPPET_TARGET_VOLUME}/snippets
 REPOSITORY_RAW_SOURCE_URL="https://raw.githubusercontent.com/maron-gt123/k8s-setup-for-proxmox/${TARGET_BRANCH}"
 
+# Smart Meter USB Passthrough
+SMARTMETER_USB_VMID=882
+SMARTMETER_USB_VENDOR_ID=0403
+SMARTMETER_USB_PRODUCT_ID=6015
+SMARTMETER_USB_SERIAL=DK0CBLCT
+SMARTMETER_USB_BY_ID=/dev/serial/by-id/usb-FTDI_FT230X_Basic_UART_DK0CBLCT-if00-port0
+
 VM_LIST=(
     # ---
     # vmid:       proxmox上でVMを識別するID
@@ -168,6 +175,37 @@ config:
 EOF
         # set snippet to vm
         ssh -n "${targetip}" qm set "${vmid}" --cicustom "user=${SNIPPET_TARGET_VOLUME}:snippets/${vmname}-user.yaml,network=${SNIPPET_TARGET_VOLUME}:snippets/${vmname}-network.yaml"
+
+        # set smart meter USB passthrough
+        if [ "${vmid}" = "${SMARTMETER_USB_VMID}" ] && [ "${targethost}" = "onp-prox02-SV" ]
+        then
+            # check USB device on Proxmox host
+            ssh -n "${targetip}" "test -L '${SMARTMETER_USB_BY_ID}' &&
+                device=\$(readlink -f '${SMARTMETER_USB_BY_ID}') &&
+                test -c \"\$device\" &&
+                udevadm info -q property -n \"\$device\" |
+                grep -Fx 'ID_SERIAL_SHORT=${SMARTMETER_USB_SERIAL}'" || {
+                    echo "Smart Meter USB device not found or serial number does not match on ${targethost}"
+                    exit 1
+                }
+
+            # check existing USB configuration
+            usb_config=$(ssh -n "${targetip}" "qm config '${vmid}' | grep '^usb0:' || true")
+
+            if [ -n "${usb_config}" ]
+            then
+                if [[ "${usb_config}" == *"host=${SMARTMETER_USB_VENDOR_ID}:${SMARTMETER_USB_PRODUCT_ID}"* ]]
+                then
+                    echo "Smart Meter USB passthrough is already configured for ${vmname}"
+                else
+                    echo "usb0 is already used by another device on ${vmname}"
+                    exit 1
+                fi
+            else
+                # attach USB device to VM
+                ssh -n "${targetip}" qm set "${vmid}" --usb0 "host=${SMARTMETER_USB_VENDOR_ID}:${SMARTMETER_USB_PRODUCT_ID}"
+            fi
+        fi
 
         # start vm
         ssh -n "${targetip}" qm start "${vmid}"

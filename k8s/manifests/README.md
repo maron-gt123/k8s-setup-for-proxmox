@@ -33,8 +33,31 @@ kubectl create clusterrolebinding argocd-application-controller-cluster-admin \
   --serviceaccount=argocd:argocd-application-controller
 ```
 
+## Secretの作成・更新
+Secret関連設定値を投入する。
+
+設定ファイルは別途NASに保存
+
+```bash
+# namespaceの作成
+kubectl create namespace monitoring
+# Thermometer Exporter
+curl -fsSL http://nas.mcnet/k8s/Switchbot/thermometer-config.yml | \
+kubectl create secret generic switchbot-thermometer-config \
+  --namespace monitoring \
+  --from-file=config.yml=/dev/stdin \
+  --dry-run=client -o yaml | kubectl apply -f -
+# Smart Plug Exporter
+curl -fsSL http://nas.mcnet/k8s/Switchbot/smart-plug-config.yml | \
+kubectl create secret generic switchbot-smart-plug-config \
+  --namespace monitoring \
+  --from-file=config.yml=/dev/stdin \
+  --dry-run=client -o yaml | kubectl apply -f -
+```
+
 ## Applicationデプロイ
-App of Appsパターンを利用して、本リポジトリ内のマニフェストを一括適用する。      
+App of Appsパターンを利用して、本リポジトリ内のマニフェストを一括適用する。 
+
 ```bash
 kubectl apply -f https://raw.githubusercontent.com/maron-gt123/k8s-setup-for-proxmox/main/k8s/manifests/apps/root/app-of-apps.yaml
 ```

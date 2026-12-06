@@ -1,0 +1,38 @@
+# Thermometer - Prometheus monitor
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: switchbot-thermometer
+  labels:
+    release: prometheus
+spec:
+  namespaceSelector:
+    matchNames:
+      - monitoring
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: switchbot-thermometer
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 60s
+
+---
+# Smart Plug - Prometheus monitor
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: switchbot-smart-plug
+  labels:
+    release: prometheus
+spec:
+  namespaceSelector:
+    matchNames:
+      - monitoring
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: switchbot-smart-plug
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 60s

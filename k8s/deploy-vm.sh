@@ -176,36 +176,36 @@ EOF
         # set snippet to vm
         ssh -n "${targetip}" qm set "${vmid}" --cicustom "user=${SNIPPET_TARGET_VOLUME}:snippets/${vmname}-user.yaml,network=${SNIPPET_TARGET_VOLUME}:snippets/${vmname}-network.yaml"
 
-        # set smart meter USB passthrough
-        if [ "${vmid}" = "${SMARTMETER_USB_VMID}" ] && [ "${targethost}" = "onp-prox02-SV" ]
-        then
-            # check USB device on Proxmox host
-            ssh -n "${targetip}" "test -L '${SMARTMETER_USB_BY_ID}' &&
-                device=\$(readlink -f '${SMARTMETER_USB_BY_ID}') &&
-                test -c \"\$device\" &&
-                udevadm info -q property -n \"\$device\" |
-                grep -Fx 'ID_SERIAL_SHORT=${SMARTMETER_USB_SERIAL}'" || {
-                    echo "Smart Meter USB device not found or serial number does not match on ${targethost}"
-                    exit 1
-                }
-
-            # check existing USB configuration
-            usb_config=$(ssh -n "${targetip}" "qm config '${vmid}' | grep '^usb0:' || true")
-
-            if [ -n "${usb_config}" ]
-            then
-                if [[ "${usb_config}" == *"host=${SMARTMETER_USB_VENDOR_ID}:${SMARTMETER_USB_PRODUCT_ID}"* ]]
-                then
-                    echo "Smart Meter USB passthrough is already configured for ${vmname}"
-                else
-                    echo "usb0 is already used by another device on ${vmname}"
-                    exit 1
-                fi
-            else
-                # attach USB device to VM
-                ssh -n "${targetip}" qm set "${vmid}" --usb0 "host=${SMARTMETER_USB_VENDOR_ID}:${SMARTMETER_USB_PRODUCT_ID}"
-            fi
-        fi
+#        # set smart meter USB passthrough
+#        if [ "${vmid}" = "${SMARTMETER_USB_VMID}" ] && [ "${targethost}" = "onp-prox02-SV" ]
+#        then
+#            # check USB device on Proxmox host
+#            ssh -n "${targetip}" "test -L '${SMARTMETER_USB_BY_ID}' &&
+#                device=\$(readlink -f '${SMARTMETER_USB_BY_ID}') &&
+#                test -c \"\$device\" &&
+#                udevadm info -q property -n \"\$device\" |
+#                grep -Fx 'ID_SERIAL_SHORT=${SMARTMETER_USB_SERIAL}'" || {
+#                    echo "Smart Meter USB device not found or serial number does not match on ${targethost}"
+#                    exit 1
+#                }
+#
+#            # check existing USB configuration
+#            usb_config=$(ssh -n "${targetip}" "qm config '${vmid}' | grep '^usb0:' || true")
+#
+#            if [ -n "${usb_config}" ]
+#            then
+#                if [[ "${usb_config}" == *"host=${SMARTMETER_USB_VENDOR_ID}:${SMARTMETER_USB_PRODUCT_ID}"* ]]
+#                then
+#                    echo "Smart Meter USB passthrough is already configured for ${vmname}"
+#                else
+#                    echo "usb0 is already used by another device on ${vmname}"
+#                    exit 1
+#                fi
+#            else
+#                # attach USB device to VM
+#                ssh -n "${targetip}" qm set "${vmid}" --usb0 "host=${SMARTMETER_USB_VENDOR_ID}:${SMARTMETER_USB_PRODUCT_ID}"
+#            fi
+#        fi
 
         # start vm
         ssh -n "${targetip}" qm start "${vmid}"

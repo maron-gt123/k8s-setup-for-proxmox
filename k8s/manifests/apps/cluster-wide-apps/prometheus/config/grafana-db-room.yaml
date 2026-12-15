@@ -1028,6 +1028,6 @@ data:
       "timepicker": {},
       "timezone": "Asia/Tokyo",
       "title": "Server room Monitoring",
-      "uid": "Server room Monitoring",
+      "uid": "server-room-monitoring"
       "version": 1
     }

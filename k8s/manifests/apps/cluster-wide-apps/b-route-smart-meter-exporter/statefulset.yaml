@@ -55,7 +55,6 @@ spec:
             runAsNonRoot: true
             runAsUser: 10001
             allowPrivilegeEscalation: false
-            privileged: true
 
       volumes:
         - name: smart-meter-device

@@ -57,7 +57,7 @@ kubectl create secret generic switchbot-smart-plug-config \
 curl -fsSL http://nas.mcnet/k8s/smart-meter/smart-meter-config.yml | \
 kubectl create secret generic smart-meter-config \
   --namespace monitoring \
-  --from-file=config.yml=/dev/stdin \
+  --from-file=config.yaml=/dev/stdin \
   --dry-run=client -o yaml | kubectl apply -f -
 ```
 

@@ -25,7 +25,6 @@ spec:
       containers:
         - name: exporter
           image: marongt123/prometheus-b-route-smart-meter-exporter:latest
-
           imagePullPolicy: Always
 
           env:
@@ -55,6 +54,8 @@ spec:
             runAsNonRoot: true
             runAsUser: 10001
             allowPrivilegeEscalation: false
+            supplementalGroups:
+              - 20
 
       volumes:
         - name: smart-meter-device

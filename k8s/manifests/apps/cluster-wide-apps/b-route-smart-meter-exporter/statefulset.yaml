@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: b-route-smart-meter-exporter
+  labels:
+    app.kubernetes.io/name: b-route-smart-meter-exporter
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: b-route-smart-meter-exporter
+
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: b-route-smart-meter-exporter
+
+    spec:
+      # USB Smart Meter is connected to this node
+      nodeSelector:
+        kubernetes.io/hostname: onp-k8s-wk-2
+
+      containers:
+        - name: exporter
+          image: marongt123/prometheus-b-route-smart-meter-exporter:latest
+
+          imagePullPolicy: Always
+
+          env:
+            - name: TZ
+              value: Asia/Tokyo
+
+            - name: CONFIG_FILE
+              value: /app/config/config.yaml
+
+          ports:
+            - name: metrics
+              containerPort: 9107
+              protocol: TCP
+
+          volumeMounts:
+            # Smart Meter USB serial device
+            - name: smart-meter-device
+              mountPath: /dev/ttyUSB_broute
+
+            # Exporter configuration
+            - name: config
+              mountPath: /app/config/config.yaml
+              subPath: config.yaml
+              readOnly: true
+
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            privileged: true
+
+      volumes:
+        - name: smart-meter-device
+          hostPath:
+            path: /dev/ttyUSB_broute
+            type: CharDevice
+
+        - name: config
+          secret:
+            secretName: smart-meter-config

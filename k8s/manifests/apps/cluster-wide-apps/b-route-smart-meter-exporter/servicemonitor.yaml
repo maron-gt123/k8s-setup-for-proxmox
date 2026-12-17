@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: b-route-smart-meter-exporter
+  labels:
+    release: prometheus
+
+spec:
+  namespaceSelector:
+    matchNames:
+      - monitoring
+
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: b-route-smart-meter-exporter
+
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 60s

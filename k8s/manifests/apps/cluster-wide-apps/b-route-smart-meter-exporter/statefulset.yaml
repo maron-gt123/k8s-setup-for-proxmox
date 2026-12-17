@@ -18,6 +18,12 @@ spec:
         app.kubernetes.io/name: b-route-smart-meter-exporter
 
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        supplementalGroups:
+          - 20
+
       # USB Smart Meter is connected to this node
       nodeSelector:
         kubernetes.io/hostname: onp-k8s-wk-2
@@ -51,11 +57,7 @@ spec:
               readOnly: true
 
           securityContext:
-            runAsNonRoot: true
-            runAsUser: 10001
             allowPrivilegeEscalation: false
-            supplementalGroups:
-              - 20
 
       volumes:
         - name: smart-meter-device

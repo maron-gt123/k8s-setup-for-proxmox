@@ -1756,7 +1756,13 @@ data:
       "preload": false,
       "refresh": "",
       "schemaVersion": 41,
-      "tags": [],
+      "tags": [
+        "Network",
+        "Allied Telesis",
+        "x510-28GTX",
+        "Switch",
+        "Infrastructure"
+      ],
       "templating": {
         "list": [
           {

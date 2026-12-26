@@ -27,8 +27,8 @@ data:
       "editable": true,
       "fiscalYearStartMonth": 0,
       "graphTooltip": 0,
+      "id": 8,
       "links": [],
-      "liveNow": false,
       "panels": [
         {
           "datasource": {
@@ -46,7 +46,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -70,6 +70,7 @@ data:
             "graphMode": "none",
             "justifyMode": "auto",
             "orientation": "auto",
+            "percentChangeColorMode": "standard",
             "reduceOptions": {
               "calcs": [
                 "mean"
@@ -77,10 +78,11 @@ data:
               "fields": "",
               "values": false
             },
+            "showPercentChange": false,
             "textMode": "name",
             "wideLayout": true
           },
-          "pluginVersion": "10.2.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -114,7 +116,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -138,6 +140,7 @@ data:
             "graphMode": "none",
             "justifyMode": "auto",
             "orientation": "auto",
+            "percentChangeColorMode": "standard",
             "reduceOptions": {
               "calcs": [
                 "mean"
@@ -145,10 +148,11 @@ data:
               "fields": "",
               "values": false
             },
+            "showPercentChange": false,
             "textMode": "name",
             "wideLayout": true
           },
-          "pluginVersion": "10.2.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -182,7 +186,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -206,6 +210,7 @@ data:
             "graphMode": "none",
             "justifyMode": "auto",
             "orientation": "auto",
+            "percentChangeColorMode": "standard",
             "reduceOptions": {
               "calcs": [
                 "lastNotNull"
@@ -213,10 +218,11 @@ data:
               "fields": "",
               "values": false
             },
+            "showPercentChange": false,
             "textMode": "auto",
             "wideLayout": true
           },
-          "pluginVersion": "10.2.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -247,12 +253,12 @@ data:
                     "1": {
                       "color": "green",
                       "index": 0,
-                      "text": "UP"
+                      "text": "up"
                     },
                     "2": {
                       "color": "red",
                       "index": 1,
-                      "text": "DOWN"
+                      "text": "down"
                     }
                   },
                   "type": "value"
@@ -263,7 +269,7 @@ data:
                 "steps": [
                   {
                     "color": "transparent",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -283,6 +289,7 @@ data:
             "graphMode": "none",
             "justifyMode": "auto",
             "orientation": "auto",
+            "percentChangeColorMode": "standard",
             "reduceOptions": {
               "calcs": [
                 "lastNotNull"
@@ -290,10 +297,11 @@ data:
               "fields": "",
               "values": false
             },
+            "showPercentChange": false,
             "textMode": "auto",
             "wideLayout": true
           },
-          "pluginVersion": "10.2.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -326,12 +334,39 @@ data:
                 {
                   "options": {
                     "0": {
+                      "color": "#848483",
                       "index": 0,
                       "text": "N/A"
                     },
-                    "4294967295": {
+                    "10": {
+                      "color": "super-light-green",
                       "index": 1,
-                      "text": "10Gb/s"
+                      "text": "10BASE"
+                    },
+                    "100": {
+                      "color": "light-green",
+                      "index": 2,
+                      "text": "100BASE"
+                    },
+                    "1000": {
+                      "color": "green",
+                      "index": 3,
+                      "text": "1000BASE"
+                    },
+                    "2500": {
+                      "color": "super-light-purple",
+                      "index": 4,
+                      "text": "2.5GBASE"
+                    },
+                    "5000": {
+                      "color": "light-purple",
+                      "index": 5,
+                      "text": "5GBASE"
+                    },
+                    "10000": {
+                      "color": "purple",
+                      "index": 6,
+                      "text": "10GBASE"
                     }
                   },
                   "type": "value"
@@ -341,20 +376,12 @@ data:
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "red",
-                    "value": null
-                  },
-                  {
                     "color": "green",
-                    "value": 1000000000
-                  },
-                  {
-                    "color": "purple",
-                    "value": 2000000000
+                    "value": 0
                   }
                 ]
               },
-              "unit": "bps"
+              "unit": "string"
             },
             "overrides": []
           },
@@ -370,6 +397,7 @@ data:
             "graphMode": "none",
             "justifyMode": "auto",
             "orientation": "auto",
+            "percentChangeColorMode": "standard",
             "reduceOptions": {
               "calcs": [
                 "lastNotNull"
@@ -377,10 +405,11 @@ data:
               "fields": "",
               "values": false
             },
+            "showPercentChange": false,
             "textMode": "auto",
             "wideLayout": true
           },
-          "pluginVersion": "10.2.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -389,7 +418,7 @@ data:
               },
               "editorMode": "code",
               "exemplar": false,
-              "expr": "sum by(ifName) (ifSpeed{target=\"crs309-general\"})",
+              "expr": "sum by(ifName) (ifHighSpeed{target=\"crs309-general\"})",
               "format": "time_series",
               "instant": true,
               "legendFormat": "{{ifName}}",
@@ -397,7 +426,7 @@ data:
               "refId": "A"
             }
           ],
-          "title": "Speed rate",
+          "title": "HighSpeed",
           "type": "stat"
         },
         {
@@ -413,18 +442,22 @@ data:
                 "steps": [
                   {
                     "color": "transparent",
-                    "value": null
+                    "value": 0
                   },
                   {
-                    "color": "red",
+                    "color": "#848483",
                     "value": 0
                   },
                   {
                     "color": "blue",
-                    "value": 1000
+                    "value": 1
                   },
                   {
                     "color": "green",
+                    "value": 1000
+                  },
+                  {
+                    "color": "purple",
                     "value": 10000
                   }
                 ]
@@ -445,6 +478,7 @@ data:
             "graphMode": "none",
             "justifyMode": "auto",
             "orientation": "auto",
+            "percentChangeColorMode": "standard",
             "reduceOptions": {
               "calcs": [
                 "lastNotNull"
@@ -452,10 +486,11 @@ data:
               "fields": "",
               "values": false
             },
+            "showPercentChange": false,
             "textMode": "auto",
             "wideLayout": true
           },
-          "pluginVersion": "10.2.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -509,7 +544,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -533,6 +568,7 @@ data:
             "graphMode": "none",
             "justifyMode": "auto",
             "orientation": "auto",
+            "percentChangeColorMode": "standard",
             "reduceOptions": {
               "calcs": [
                 "lastNotNull"
@@ -540,10 +576,11 @@ data:
               "fields": "",
               "values": false
             },
+            "showPercentChange": false,
             "textMode": "auto",
             "wideLayout": true
           },
-          "pluginVersion": "10.2.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -587,7 +624,7 @@ data:
                 "steps": [
                   {
                     "color": "red",
-                    "value": null
+                    "value": 0
                   },
                   {
                     "color": "green",
@@ -611,6 +648,7 @@ data:
             "graphMode": "none",
             "justifyMode": "auto",
             "orientation": "auto",
+            "percentChangeColorMode": "standard",
             "reduceOptions": {
               "calcs": [
                 "lastNotNull"
@@ -618,10 +656,11 @@ data:
               "fields": "",
               "values": false
             },
+            "showPercentChange": false,
             "textMode": "auto",
             "wideLayout": true
           },
-          "pluginVersion": "10.2.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -664,7 +703,7 @@ data:
                 "steps": [
                   {
                     "color": "transparent",
-                    "value": null
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -692,6 +731,7 @@ data:
             "graphMode": "none",
             "justifyMode": "auto",
             "orientation": "auto",
+            "percentChangeColorMode": "standard",
             "reduceOptions": {
               "calcs": [
                 "lastNotNull"
@@ -699,10 +739,11 @@ data:
               "fields": "",
               "values": false
             },
+            "showPercentChange": false,
             "textMode": "auto",
             "wideLayout": true
           },
-          "pluginVersion": "10.2.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -743,7 +784,7 @@ data:
                 "steps": [
                   {
                     "color": "transparent",
-                    "value": null
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -771,6 +812,7 @@ data:
             "graphMode": "none",
             "justifyMode": "auto",
             "orientation": "auto",
+            "percentChangeColorMode": "standard",
             "reduceOptions": {
               "calcs": [
                 "lastNotNull"
@@ -778,10 +820,11 @@ data:
               "fields": "",
               "values": false
             },
+            "showPercentChange": false,
             "textMode": "auto",
             "wideLayout": true
           },
-          "pluginVersion": "10.2.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -816,6 +859,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 10,
                 "gradientMode": "none",
@@ -847,7 +891,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -874,11 +918,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "single",
               "sort": "none"
             }
           },
-          "pluginVersion": "10.0.3",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -914,6 +959,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 100,
                 "gradientMode": "opacity",
@@ -945,7 +991,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -985,8 +1031,8 @@ data:
             ]
           },
           "gridPos": {
-            "h": 9,
-            "w": 6,
+            "h": 10,
+            "w": 24,
             "x": 0,
             "y": 28
           },
@@ -1004,12 +1050,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -1063,6 +1109,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 11,
                 "gradientMode": "none",
@@ -1094,7 +1141,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -1107,10 +1154,10 @@ data:
             "overrides": []
           },
           "gridPos": {
-            "h": 9,
-            "w": 18,
-            "x": 6,
-            "y": 28
+            "h": 10,
+            "w": 24,
+            "x": 0,
+            "y": 38
           },
           "id": 7,
           "options": {
@@ -1121,10 +1168,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "single",
               "sort": "none"
             }
           },
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -1156,12 +1205,526 @@ data:
           "type": "timeseries"
         },
         {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 50,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  }
+                ]
+              },
+              "unit": "pps"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 24,
+            "x": 0,
+            "y": 48
+          },
+          "id": 36,
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean",
+                "lastNotNull",
+                "max",
+                "min"
+              ],
+              "displayMode": "table",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.1.1",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifHCInMulticastPkts{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Multicast-{{ifName}}",
+              "range": true,
+              "refId": "K"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifHCOutMulticastPkts{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Multicast-{{ifName}}",
+              "range": true,
+              "refId": "L"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifHCInBroadcastPkts{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Broadcast-{{ifName}}",
+              "range": true,
+              "refId": "C"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifHCOutBroadcastPkts{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Broadcast-{{ifName}}",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifHCInUcastPkts{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Unicast-{{ifName}}",
+              "range": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifHCOutUcastPkts{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Unicast-{{ifName}}",
+              "range": true,
+              "refId": "D"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifInDiscards{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Discard-{{ifName}}",
+              "range": true,
+              "refId": "E"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifOutDiscards{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Discard-{{ifName}}",
+              "range": true,
+              "refId": "F"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifInErrors{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Errors-{{ifName}}",
+              "range": true,
+              "refId": "G"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifOutErrors{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Errors-{{ifName}}",
+              "range": true,
+              "refId": "H"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifInUnknownProtos{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Unknown Protos-{{ifName}}",
+              "range": true,
+              "refId": "I"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifOutQLen{target=\"crs309-general\",ifName=\"MGMT\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out queue length-{{ifName}}",
+              "range": true,
+              "refId": "J"
+            }
+          ],
+          "title": "インターフェース\"MGMT\"",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 50,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  }
+                ]
+              },
+              "unit": "pps"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 24,
+            "x": 0,
+            "y": 58
+          },
+          "id": 35,
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean",
+                "lastNotNull",
+                "max",
+                "min"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.1.1",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifHCInMulticastPkts{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Multicast-{{ifName}}",
+              "range": true,
+              "refId": "K"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifHCOutMulticastPkts{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Multicast-{{ifName}}",
+              "range": true,
+              "refId": "L"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifHCInBroadcastPkts{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Broadcast-{{ifName}}",
+              "range": true,
+              "refId": "C"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifHCOutBroadcastPkts{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Broadcast-{{ifName}}",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifHCInUcastPkts{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Unicast-{{ifName}}",
+              "range": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifHCOutUcastPkts{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Unicast-{{ifName}}",
+              "range": true,
+              "refId": "D"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifInDiscards{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Discard-{{ifName}}",
+              "range": true,
+              "refId": "E"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifOutDiscards{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Discard-{{ifName}}",
+              "range": true,
+              "refId": "F"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifInErrors{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Errors-{{ifName}}",
+              "range": true,
+              "refId": "G"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifOutErrors{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Errors-{{ifName}}",
+              "range": true,
+              "refId": "H"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifInUnknownProtos{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Unknown Protos-{{ifName}}",
+              "range": true,
+              "refId": "I"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifOutQLen{target=\"crs309-general\",ifName=~\"SFP([1-9])\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out queue length-{{ifName}}",
+              "range": true,
+              "refId": "J"
+            }
+          ],
+          "title": "インターフェース遷移(SFP)",
+          "type": "timeseries"
+        },
+        {
           "collapsed": false,
           "gridPos": {
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 37
+            "y": 68
           },
           "id": 23,
           "panels": [],
@@ -1216,8 +1779,7 @@ data:
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green",
-                    "value": null
+                    "color": "green"
                   }
                 ]
               },
@@ -1257,10 +1819,10 @@ data:
             ]
           },
           "gridPos": {
-            "h": 7,
-            "w": 6,
+            "h": 10,
+            "w": 12,
             "x": 0,
-            "y": 38
+            "y": 69
           },
           "id": 10,
           "options": {
@@ -1337,6 +1899,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 100,
                 "gradientMode": "opacity",
@@ -1368,7 +1931,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -1408,10 +1971,10 @@ data:
             ]
           },
           "gridPos": {
-            "h": 7,
-            "w": 6,
-            "x": 6,
-            "y": 38
+            "h": 10,
+            "w": 12,
+            "x": 12,
+            "y": 69
           },
           "id": 11,
           "options": {
@@ -1427,12 +1990,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -1487,6 +2050,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 100,
                 "gradientMode": "opacity",
@@ -1518,7 +2082,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -1558,10 +2122,10 @@ data:
             ]
           },
           "gridPos": {
-            "h": 7,
-            "w": 6,
-            "x": 12,
-            "y": 38
+            "h": 10,
+            "w": 12,
+            "x": 0,
+            "y": 79
           },
           "id": 14,
           "options": {
@@ -1577,12 +2141,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -1637,6 +2201,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 100,
                 "gradientMode": "opacity",
@@ -1668,7 +2233,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -1708,10 +2273,10 @@ data:
             ]
           },
           "gridPos": {
-            "h": 7,
-            "w": 6,
-            "x": 18,
-            "y": 38
+            "h": 10,
+            "w": 12,
+            "x": 12,
+            "y": 79
           },
           "id": 15,
           "options": {
@@ -1727,12 +2292,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -1787,6 +2352,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 100,
                 "gradientMode": "opacity",
@@ -1818,7 +2384,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -1858,10 +2424,10 @@ data:
             ]
           },
           "gridPos": {
-            "h": 7,
-            "w": 6,
+            "h": 10,
+            "w": 12,
             "x": 0,
-            "y": 45
+            "y": 89
           },
           "id": 16,
           "options": {
@@ -1877,12 +2443,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -1937,6 +2503,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 100,
                 "gradientMode": "opacity",
@@ -1968,7 +2535,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -2008,160 +2575,10 @@ data:
             ]
           },
           "gridPos": {
-            "h": 7,
-            "w": 6,
-            "x": 6,
-            "y": 45
-          },
-          "id": 17,
-          "options": {
-            "legend": {
-              "calcs": [
-                "mean",
-                "lastNotNull",
-                "max",
-                "min"
-              ],
-              "displayMode": "table",
-              "placement": "bottom",
-              "showLegend": true
-            },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "none"
-            }
-          },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "irate(ifHCInOctets{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])*8",
-              "format": "time_series",
-              "hide": false,
-              "interval": "",
-              "intervalFactor": 1,
-              "legendFormat": "In",
-              "range": true,
-              "refId": "A"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "-irate(ifHCOutOctets{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])*8",
-              "hide": false,
-              "interval": "",
-              "intervalFactor": 1,
-              "legendFormat": "Out",
-              "range": true,
-              "refId": "B"
-            }
-          ],
-          "title": "送受信レート \"SFP6\"",
-          "type": "timeseries"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          },
-          "description": "",
-          "fieldConfig": {
-            "defaults": {
-              "color": {
-                "mode": "palette-classic"
-              },
-              "custom": {
-                "axisBorderShow": false,
-                "axisCenteredZero": false,
-                "axisColorMode": "text",
-                "axisLabel": "",
-                "axisPlacement": "auto",
-                "barAlignment": 0,
-                "drawStyle": "line",
-                "fillOpacity": 100,
-                "gradientMode": "opacity",
-                "hideFrom": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": false
-                },
-                "insertNulls": false,
-                "lineInterpolation": "smooth",
-                "lineWidth": 2,
-                "pointSize": 5,
-                "scaleDistribution": {
-                  "type": "linear"
-                },
-                "showPoints": "never",
-                "spanNulls": false,
-                "stacking": {
-                  "group": "A",
-                  "mode": "none"
-                },
-                "thresholdsStyle": {
-                  "mode": "off"
-                }
-              },
-              "mappings": [],
-              "thresholds": {
-                "mode": "absolute",
-                "steps": [
-                  {
-                    "color": "green",
-                    "value": null
-                  }
-                ]
-              },
-              "unit": "bps"
-            },
-            "overrides": [
-              {
-                "matcher": {
-                  "id": "byName",
-                  "options": "In"
-                },
-                "properties": [
-                  {
-                    "id": "color",
-                    "value": {
-                      "fixedColor": "#6afff3",
-                      "mode": "fixed"
-                    }
-                  }
-                ]
-              },
-              {
-                "matcher": {
-                  "id": "byName",
-                  "options": "Out"
-                },
-                "properties": [
-                  {
-                    "id": "color",
-                    "value": {
-                      "fixedColor": "#bf71ff",
-                      "mode": "fixed"
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          "gridPos": {
-            "h": 7,
-            "w": 6,
+            "h": 10,
+            "w": 12,
             "x": 12,
-            "y": 45
+            "y": 89
           },
           "id": 18,
           "options": {
@@ -2177,12 +2594,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -2237,6 +2654,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 100,
                 "gradientMode": "opacity",
@@ -2268,7 +2686,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -2308,10 +2726,161 @@ data:
             ]
           },
           "gridPos": {
-            "h": 7,
-            "w": 6,
-            "x": 18,
-            "y": 45
+            "h": 10,
+            "w": 12,
+            "x": 0,
+            "y": 99
+          },
+          "id": 17,
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean",
+                "lastNotNull",
+                "max",
+                "min"
+              ],
+              "displayMode": "table",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.1.1",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifHCInOctets{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])*8",
+              "format": "time_series",
+              "hide": false,
+              "interval": "",
+              "intervalFactor": 1,
+              "legendFormat": "In",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifHCOutOctets{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])*8",
+              "hide": false,
+              "interval": "",
+              "intervalFactor": 1,
+              "legendFormat": "Out",
+              "range": true,
+              "refId": "B"
+            }
+          ],
+          "title": "送受信レート \"SFP6\"",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 100,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  }
+                ]
+              },
+              "unit": "bps"
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "In"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "#6afff3",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Out"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "fixedColor": "#bf71ff",
+                      "mode": "fixed"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 12,
+            "x": 12,
+            "y": 99
           },
           "id": 19,
           "options": {
@@ -2327,12 +2896,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -2375,7 +2944,7 @@ data:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 52
+            "y": 109
           },
           "id": 13,
           "panels": [],
@@ -2430,8 +2999,7 @@ data:
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green",
-                    "value": null
+                    "color": "green"
                   }
                 ]
               },
@@ -2440,10 +3008,10 @@ data:
             "overrides": []
           },
           "gridPos": {
-            "h": 11,
-            "w": 6,
+            "h": 10,
+            "w": 12,
             "x": 0,
-            "y": 53
+            "y": 110
           },
           "id": 22,
           "options": {
@@ -2657,6 +3225,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 50,
                 "gradientMode": "opacity",
@@ -2688,7 +3257,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -2697,10 +3266,10 @@ data:
             "overrides": []
           },
           "gridPos": {
-            "h": 11,
-            "w": 6,
-            "x": 6,
-            "y": 53
+            "h": 10,
+            "w": 12,
+            "x": 12,
+            "y": 110
           },
           "id": 24,
           "options": {
@@ -2716,12 +3285,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -2913,6 +3482,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 50,
                 "gradientMode": "opacity",
@@ -2944,7 +3514,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -2953,10 +3523,10 @@ data:
             "overrides": []
           },
           "gridPos": {
-            "h": 11,
-            "w": 6,
-            "x": 12,
-            "y": 53
+            "h": 10,
+            "w": 12,
+            "x": 0,
+            "y": 120
           },
           "id": 25,
           "options": {
@@ -2972,12 +3542,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -3169,6 +3739,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 50,
                 "gradientMode": "opacity",
@@ -3200,7 +3771,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -3209,10 +3780,10 @@ data:
             "overrides": []
           },
           "gridPos": {
-            "h": 11,
-            "w": 6,
-            "x": 18,
-            "y": 53
+            "h": 10,
+            "w": 12,
+            "x": 12,
+            "y": 120
           },
           "id": 26,
           "options": {
@@ -3228,12 +3799,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -3425,6 +3996,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 50,
                 "gradientMode": "opacity",
@@ -3456,7 +4028,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -3465,10 +4037,10 @@ data:
             "overrides": []
           },
           "gridPos": {
-            "h": 11,
-            "w": 6,
+            "h": 10,
+            "w": 12,
             "x": 0,
-            "y": 64
+            "y": 130
           },
           "id": 27,
           "options": {
@@ -3484,12 +4056,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -3681,6 +4253,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 50,
                 "gradientMode": "opacity",
@@ -3712,7 +4285,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -3721,266 +4294,10 @@ data:
             "overrides": []
           },
           "gridPos": {
-            "h": 11,
-            "w": 6,
-            "x": 6,
-            "y": 64
-          },
-          "id": 28,
-          "options": {
-            "legend": {
-              "calcs": [
-                "mean",
-                "lastNotNull",
-                "max",
-                "min"
-              ],
-              "displayMode": "table",
-              "placement": "bottom",
-              "showLegend": true
-            },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "none"
-            }
-          },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "irate(ifHCInMulticastPkts{target=\"crs309-general\", ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "In Multicast",
-              "range": true,
-              "refId": "K"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "-irate(ifHCOutMulticastPkts{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "Out Multicast",
-              "range": true,
-              "refId": "L"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "irate(ifHCInBroadcastPkts{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "In Broadcast",
-              "range": true,
-              "refId": "C"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "-irate(ifHCOutBroadcastPkts{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "Out Broadcast",
-              "range": true,
-              "refId": "A"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "irate(ifHCInUcastPkts{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "In Unicast",
-              "range": true,
-              "refId": "B"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "-irate(ifHCOutUcastPkts{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "Out Unicast",
-              "range": true,
-              "refId": "D"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "irate(ifInDiscards{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "In Discard",
-              "range": true,
-              "refId": "E"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "irate(ifOutDiscards{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "Out Discard",
-              "range": true,
-              "refId": "F"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "irate(ifInErrors{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "In Errors",
-              "range": true,
-              "refId": "G"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "irate(ifOutErrors{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "Out Errors",
-              "range": true,
-              "refId": "H"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "irate(ifInUnknownProtos{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "In Unknown Protos",
-              "range": true,
-              "refId": "I"
-            },
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-              },
-              "editorMode": "code",
-              "exemplar": true,
-              "expr": "-irate(ifOutQLen{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
-              "hide": false,
-              "interval": "",
-              "legendFormat": "Out queue length",
-              "range": true,
-              "refId": "J"
-            }
-          ],
-          "title": "インターフェース\"SFP6\"",
-          "type": "timeseries"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          },
-          "description": "",
-          "fieldConfig": {
-            "defaults": {
-              "color": {
-                "mode": "palette-classic"
-              },
-              "custom": {
-                "axisBorderShow": false,
-                "axisCenteredZero": false,
-                "axisColorMode": "text",
-                "axisLabel": "",
-                "axisPlacement": "auto",
-                "barAlignment": 0,
-                "drawStyle": "line",
-                "fillOpacity": 50,
-                "gradientMode": "opacity",
-                "hideFrom": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": false
-                },
-                "insertNulls": false,
-                "lineInterpolation": "smooth",
-                "lineWidth": 2,
-                "pointSize": 5,
-                "scaleDistribution": {
-                  "type": "linear"
-                },
-                "showPoints": "never",
-                "spanNulls": false,
-                "stacking": {
-                  "group": "A",
-                  "mode": "none"
-                },
-                "thresholdsStyle": {
-                  "mode": "off"
-                }
-              },
-              "mappings": [],
-              "thresholds": {
-                "mode": "absolute",
-                "steps": [
-                  {
-                    "color": "green",
-                    "value": null
-                  }
-                ]
-              },
-              "unit": "pps"
-            },
-            "overrides": []
-          },
-          "gridPos": {
-            "h": 11,
-            "w": 6,
+            "h": 10,
+            "w": 12,
             "x": 12,
-            "y": 64
+            "y": 130
           },
           "id": 29,
           "options": {
@@ -3996,12 +4313,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -4193,6 +4510,7 @@ data:
                 "axisLabel": "",
                 "axisPlacement": "auto",
                 "barAlignment": 0,
+                "barWidthFactor": 0.6,
                 "drawStyle": "line",
                 "fillOpacity": 50,
                 "gradientMode": "opacity",
@@ -4224,7 +4542,7 @@ data:
                 "steps": [
                   {
                     "color": "green",
-                    "value": null
+                    "value": 0
                   }
                 ]
               },
@@ -4233,10 +4551,267 @@ data:
             "overrides": []
           },
           "gridPos": {
-            "h": 11,
-            "w": 6,
-            "x": 18,
-            "y": 64
+            "h": 10,
+            "w": 12,
+            "x": 0,
+            "y": 140
+          },
+          "id": 28,
+          "options": {
+            "legend": {
+              "calcs": [
+                "mean",
+                "lastNotNull",
+                "max",
+                "min"
+              ],
+              "displayMode": "table",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "multi",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.1.1",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifHCInMulticastPkts{target=\"crs309-general\", ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Multicast",
+              "range": true,
+              "refId": "K"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifHCOutMulticastPkts{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Multicast",
+              "range": true,
+              "refId": "L"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifHCInBroadcastPkts{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Broadcast",
+              "range": true,
+              "refId": "C"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifHCOutBroadcastPkts{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Broadcast",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifHCInUcastPkts{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Unicast",
+              "range": true,
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifHCOutUcastPkts{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Unicast",
+              "range": true,
+              "refId": "D"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifInDiscards{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Discard",
+              "range": true,
+              "refId": "E"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifOutDiscards{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Discard",
+              "range": true,
+              "refId": "F"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifInErrors{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Errors",
+              "range": true,
+              "refId": "G"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifOutErrors{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out Errors",
+              "range": true,
+              "refId": "H"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "irate(ifInUnknownProtos{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "In Unknown Protos",
+              "range": true,
+              "refId": "I"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+              },
+              "editorMode": "code",
+              "exemplar": true,
+              "expr": "-irate(ifOutQLen{target=\"crs309-general\",ifName=\"SFP6\"}[$__rate_interval])",
+              "hide": false,
+              "interval": "",
+              "legendFormat": "Out queue length",
+              "range": true,
+              "refId": "J"
+            }
+          ],
+          "title": "インターフェース\"SFP6\"",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
+          },
+          "description": "",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 50,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  }
+                ]
+              },
+              "unit": "pps"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 12,
+            "x": 12,
+            "y": 140
           },
           "id": 30,
           "options": {
@@ -4252,12 +4827,12 @@ data:
               "showLegend": true
             },
             "tooltip": {
+              "hideZeros": false,
               "mode": "multi",
               "sort": "none"
             }
           },
-          "pluginVersion": "8.2.1",
-          "repeatDirection": "h",
+          "pluginVersion": "12.1.1",
           "targets": [
             {
               "datasource": {
@@ -4432,9 +5007,15 @@ data:
           "type": "timeseries"
         }
       ],
+      "preload": false,
       "refresh": "",
-      "schemaVersion": 39,
-      "tags": [],
+      "schemaVersion": 41,
+      "tags": [
+        "Network",
+        "mikrotik",
+        "crs309",
+        "switch",
+      ],
       "templating": {
         "list": []
       },
@@ -4444,8 +5025,7 @@ data:
       },
       "timepicker": {},
       "timezone": "",
-      "title": "CRS309-SNMP-status",
+      "title": "MikroTik CRS309-1G-8S+IN - Network Monitoring",
       "uid": "ad65864e-7d1a-4951-bdbb-2133b9bba637",
-      "version": 1,
-      "weekStart": ""
+      "version": 1
     }

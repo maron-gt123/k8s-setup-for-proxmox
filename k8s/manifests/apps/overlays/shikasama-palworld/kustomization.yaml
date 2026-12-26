@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shikasama-palworld
+resources:
+  # templates
+  - ../../templates/palworld
+  - pv-worlds.yaml
+patches:
+  - path: StatefulSet.yaml
+  - path: lb-service.yaml
+  - path: pvc-worlds.yaml
+  - path: config/config.yaml
+  - path: prometheus-exporter/deployment.yaml
+  - path: http://nas.mcnet/k8s/shikasama-palworld/palworld-secrets.yaml

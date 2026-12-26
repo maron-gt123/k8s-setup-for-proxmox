@@ -5014,7 +5014,7 @@ data:
         "Network",
         "mikrotik",
         "crs309",
-        "switch",
+        "switch"
       ],
       "templating": {
         "list": []

@@ -5356,7 +5356,7 @@ data:
         "Network",
         "Allied Telesis",
         "x230-10GP",
-        "Switch",
+        "Switch"
       ],
       "templating": {
         "list": []

@@ -3,5 +3,6 @@ kind: Kustomization
 namespace: metallb-system
 
 resources:
-  - github.com/metallb/metallb/config/native?ref=v0.16.1
+  - github.com/metallb/metallb/config/native?ref=v0.16.2
+  - github.com/metallb/metallb/config/prometheus-native?ref=v0.16.2
   - ./metallb-address-pool.yaml

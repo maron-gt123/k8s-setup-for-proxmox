@@ -4,6 +4,6 @@ kind: Kustomization
 namespace: monitoring
 
 resources:
-  - statefulset.yaml
+  - deployment.yaml
   - service.yaml
   - servicemonitor.yaml

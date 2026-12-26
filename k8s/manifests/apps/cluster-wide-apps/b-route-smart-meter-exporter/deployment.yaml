@@ -1,5 +1,6 @@
+
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
   name: b-route-smart-meter-exporter
   labels:

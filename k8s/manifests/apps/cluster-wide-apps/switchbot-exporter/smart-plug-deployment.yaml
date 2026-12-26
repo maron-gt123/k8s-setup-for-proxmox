@@ -1,0 +1,13 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: switchbot-smart-plug
+spec:
+  template:
+    spec:
+      containers:
+        - name: smart-plug
+          env:
+            - name: TZ
+              value: Asia/Tokyo

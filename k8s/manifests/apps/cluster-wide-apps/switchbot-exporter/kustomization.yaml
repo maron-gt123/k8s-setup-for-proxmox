@@ -3,7 +3,13 @@ kind: Kustomization
 namespace: monitoring
 
 resources:
-  # Switchbot Exporter
-  - ./statefulset.yaml
-  - ./service.yaml
-  - ./servicemonitor.yaml
+  # Switchbot thermometer Exporter
+  - https://github.com/maron-gt123/prometheus-switchbot-exporter//k8s_manifests/thermometer?ref=main
+    # Switchbot smart plug Exporter
+  - https://github.com/maron-gt123/prometheus-switchbot-exporter//k8s_manifests/smart-plug?ref=main
+
+patches:
+  - path: thermometer-deployment.yaml
+  - path: smart-plug-deployment.yaml
+  - path: thermometer-service.yaml
+  - path: smart-plug-service.yaml

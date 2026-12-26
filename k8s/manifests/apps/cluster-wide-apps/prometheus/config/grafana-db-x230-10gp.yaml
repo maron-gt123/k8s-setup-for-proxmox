@@ -1366,8 +1366,6 @@ data:
             }
           },
           "pluginVersion": "8.2.1",
-          "repeat": "Interface",
-          "repeatDirection": "h",
           "targets": [
             {
               "datasource": {
@@ -2855,8 +2853,6 @@ data:
             }
           },
           "pluginVersion": "8.2.1",
-          "repeat": "Interface",
-          "repeatDirection": "h",
           "targets": [
             {
               "datasource": {

@@ -6,22 +6,6 @@ metadata:
   name: lb-palworld
 spec:
   type: LoadBalancer
-  ports:
-  - name: game-service
-    port: 8211
-    protocol: UDP
-    targetPort: game
-
-  - name: rest-service
-    port: 8212
-    protocol: TCP
-    targetPort: rest
-
-  - name: query-service
-    port: 27015
-    protocol: UDP
-    targetPort: query
-
   selector:
     app: palworld-server
   loadBalancerIP: 172.0.0.0

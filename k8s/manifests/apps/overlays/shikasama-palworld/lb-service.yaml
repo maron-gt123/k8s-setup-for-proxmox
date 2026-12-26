@@ -7,3 +7,16 @@ metadata:
 spec:
   type: LoadBalancer
   loadBalancerIP: 192.168.15.207
+  ports:
+    - name: game-service
+      port: 8212
+      protocol: UDP
+      targetPort: game
+    - name: rest-service
+      port: 8213
+      protocol: TCP
+      targetPort: rest
+    - name: query-service
+      port: 27016
+      protocol: UDP
+      targetPort: query

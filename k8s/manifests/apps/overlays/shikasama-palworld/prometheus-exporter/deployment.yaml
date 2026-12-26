@@ -9,4 +9,4 @@ spec:
         - name: exporter
           env:
             - name: PALWORLD_URL
-              value: "http://lb-palworld.shikasama-palworld.svc.cluster.local:8212/v1/api"
+              value: "http://lb-palworld.shikasama-palworld.svc.cluster.local:8213/v1/api"

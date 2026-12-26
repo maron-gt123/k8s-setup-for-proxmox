@@ -1760,8 +1760,7 @@ data:
         "Network",
         "Allied Telesis",
         "x510-28GTX",
-        "Switch",
-        "Infrastructure"
+        "Switch"
       ],
       "templating": {
         "list": [

@@ -27,7 +27,7 @@ data:
       "editable": true,
       "fiscalYearStartMonth": 0,
       "graphTooltip": 1,
-      "id": 44,
+      "id": 11,
       "links": [],
       "panels": [
         {
@@ -196,6 +196,7 @@ data:
                 "mode": "thresholds"
               },
               "decimals": 0,
+              "fieldMinMax": false,
               "mappings": [],
               "thresholds": {
                 "mode": "absolute",
@@ -231,6 +232,7 @@ data:
               "values": false
             },
             "showPercentChange": false,
+            "text": {},
             "textMode": "auto",
             "wideLayout": true
           },
@@ -999,7 +1001,7 @@ data:
           "targets": [
             {
               "editorMode": "code",
-              "expr": "pdu01Value",
+              "expr": "pdu01Value/10",
               "legendFormat": "__auto",
               "range": true,
               "refId": "A"
@@ -1091,9 +1093,9 @@ data:
           "targets": [
             {
               "editorMode": "code",
-              "expr": "{__name__=~\"pdu[0-9]+Value\"}",
+              "expr": "pdu01Value/10",
               "instant": false,
-              "legendFormat": "{{__name__}}",
+              "legendFormat": "{{target}}",
               "range": true,
               "refId": "A"
             }
@@ -1153,7 +1155,7 @@ data:
           "targets": [
             {
               "editorMode": "code",
-              "expr": "{__name__=~\"pdu[0-9]+Voltage\"}",
+              "expr": "pdu01Voltage",
               "legendFormat": "__auto",
               "range": true,
               "refId": "A"
@@ -1245,9 +1247,9 @@ data:
           "targets": [
             {
               "editorMode": "code",
-              "expr": "{__name__=~\"pdu[0-9]+Voltage\"}",
+              "expr": "pdu01Voltage",
               "instant": false,
-              "legendFormat": "{{__name__}}",
+              "legendFormat": "{{target}}",
               "range": true,
               "refId": "A"
             }

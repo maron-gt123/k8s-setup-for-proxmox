@@ -5020,7 +5020,7 @@ data:
         "to": "now"
       },
       "timepicker": {},
-      "timezone": "",
+      "timezone": "Asia/Tokyo",
       "title": "MikroTik CRS309-1G-8S+IN - Network Monitoring",
       "uid": "ad65864e-7d1a-4951-bdbb-2133b9bba637",
       "version": 1

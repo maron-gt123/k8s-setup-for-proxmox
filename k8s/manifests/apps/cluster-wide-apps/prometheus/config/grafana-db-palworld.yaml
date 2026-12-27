@@ -27,7 +27,7 @@ data:
       "editable": true,
       "fiscalYearStartMonth": 0,
       "graphTooltip": 0,
-      "id": 209,
+      "id": 10,
       "links": [],
       "panels": [
         {
@@ -98,8 +98,14 @@ data:
           "pluginVersion": "12.1.1",
           "targets": [
             {
-              "expr": "(min(up{job=\"$job\",instance=\"$instance\"}) * min(palworld_api_up{job=\"$job\",instance=\"$instance\"})) or vector(0)",
-              "refId": "A"
+              "disableTextWrap": false,
+              "editorMode": "code",
+              "expr": "min(up{job=\"$job\", namespace=\"$namespace\"}) * (min(palworld_api_up{job=\"$job\", namespace=\"$namespace\"})) or vector(0)",
+              "fullMetaSearch": false,
+              "includeNullMetadata": true,
+              "range": true,
+              "refId": "A",
+              "useBackend": false
             }
           ],
           "title": "Status",
@@ -161,7 +167,9 @@ data:
           "pluginVersion": "12.1.1",
           "targets": [
             {
-              "expr": "palworld_server_uptime_seconds{job=\"$job\",instance=\"$instance\"}",
+              "editorMode": "code",
+              "expr": "max by (namespace) (palworld_server_uptime_seconds{job=\"$job\",namespace=\"$namespace\"})",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -225,8 +233,10 @@ data:
           "pluginVersion": "12.1.1",
           "targets": [
             {
-              "expr": "palworld_server_info{job=\"$job\",instance=\"$instance\"}",
+              "editorMode": "code",
+              "expr": "max without (pod, instance, container, endpoint, service) (\r\n  palworld_server_info{\r\n    job=\"$job\",\r\n    namespace=\"$namespace\"\r\n  }\r\n)",
               "legendFormat": "{{version}}",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -289,7 +299,9 @@ data:
           "pluginVersion": "12.1.1",
           "targets": [
             {
-              "expr": "palworld_server_world_days{job=\"$job\",instance=\"$instance\"}",
+              "editorMode": "code",
+              "expr": "max without (pod, instance, container, endpoint, service) (palworld_server_world_days{job=\"$job\",namespace=\"$namespace\"})",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -353,7 +365,9 @@ data:
           "pluginVersion": "12.1.1",
           "targets": [
             {
-              "expr": "palworld_server_players_current{job=\"$job\",instance=\"$instance\"}",
+              "editorMode": "code",
+              "expr": "max without (pod, instance, container, endpoint, service) (palworld_server_players_current{job=\"$job\",namespace=\"$namespace\"})",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -444,8 +458,10 @@ data:
           "pluginVersion": "12.1.1",
           "targets": [
             {
-              "expr": "avg_over_time(palworld_server_fps{job=\"$job\",instance=\"$instance\"}[5m])",
+              "editorMode": "code",
+              "expr": "max without (pod, instance, container, endpoint, service) (avg_over_time(palworld_server_fps{job=\"$job\",namespace=\"$namespace\"}[5m]))",
               "legendFormat": "5m Average",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -513,7 +529,7 @@ data:
           "targets": [
             {
               "editorMode": "code",
-              "expr": "max by (player_name) (max_over_time(palworld_player_state{job=\"$job\",instance=\"$instance\"}[5m])) == 1",
+              "expr": "max by (player_name) (max_over_time(palworld_player_state{job=\"$job\",namespace=\"$namespace\"}[5m])) == 1",
               "interval": "5m",
               "legendFormat": "{{player_name}}",
               "range": true,
@@ -584,7 +600,9 @@ data:
           "pluginVersion": "12.1.1",
           "targets": [
             {
-              "expr": "palworld_basecamp_pal_indicator_count{job=\"$job\",instance=\"$instance\",indicator=\"working\"}",
+              "editorMode": "code",
+              "expr": "max without (pod, instance, container, endpoint, service) (palworld_basecamp_pal_indicator_count{job=\"$job\",namespace=\"$namespace\",indicator=\"working\"})",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -649,7 +667,9 @@ data:
           "pluginVersion": "12.1.1",
           "targets": [
             {
-              "expr": "palworld_basecamp_pal_indicator_count{job=\"$job\",instance=\"$instance\",indicator=\"idle\"}",
+              "editorMode": "code",
+              "expr": "max without (pod, instance, container, endpoint, service) (palworld_basecamp_pal_indicator_count{job=\"$job\",namespace=\"$namespace\",indicator=\"idle\"})",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -714,7 +734,9 @@ data:
           "pluginVersion": "12.1.1",
           "targets": [
             {
-              "expr": "palworld_basecamp_pal_indicator_count{job=\"$job\",instance=\"$instance\",indicator=\"stuck\"}",
+              "editorMode": "code",
+              "expr": "max without (pod, instance, container, endpoint, service) (palworld_basecamp_pal_indicator_count{job=\"$job\",namespace=\"$namespace\",indicator=\"stuck\"})",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -779,7 +801,9 @@ data:
           "pluginVersion": "12.1.1",
           "targets": [
             {
-              "expr": "palworld_basecamp_pal_indicator_count{job=\"$job\",instance=\"$instance\",indicator=\"resting\"}",
+              "editorMode": "code",
+              "expr": "max without (pod, instance, container, endpoint, service) (palworld_basecamp_pal_indicator_count{job=\"$job\",namespace=\"$namespace\",indicator=\"resting\"})",
+              "range": true,
               "refId": "A"
             }
           ],
@@ -816,19 +840,20 @@ data:
           },
           {
             "current": {
-              "text": "10.96.131.132:9877",
-              "value": "10.96.131.132:9877"
+              "text": "shikasama-palworld",
+              "value": "shikasama-palworld"
             },
             "datasource": {
               "type": "prometheus",
               "uid": "PBFA97CFB590B2093"
             },
-            "definition": "label_values(palworld_server_fps{job=\"$job\"}, instance)",
-            "name": "instance",
+            "definition": "label_values(palworld_server_fps{job=\"$job\"},namespace)",
+            "name": "namespace",
             "options": [],
             "query": {
-              "query": "label_values(palworld_server_fps{job=\"$job\"}, instance)",
-              "refId": "Prometheus-instance-Variable-Query"
+              "qryType": 1,
+              "query": "label_values(palworld_server_fps{job=\"$job\"},namespace)",
+              "refId": "PrometheusVariableQueryEditor-VariableQuery"
             },
             "refresh": 1,
             "type": "query"
@@ -840,7 +865,7 @@ data:
         "to": "now"
       },
       "timepicker": {},
-      "timezone": "browser",
+      "timezone": "Asia/Tokyo",
       "title": "Palworld Server Overview",
       "uid": "palworld-server-overview",
       "version": 1

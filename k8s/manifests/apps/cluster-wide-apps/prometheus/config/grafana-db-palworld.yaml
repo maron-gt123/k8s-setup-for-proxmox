@@ -735,7 +735,7 @@ data:
             {
               "editorMode": "code",
               "exemplar": false,
-              "expr": "max without (pod, instance, container, endpoint, service) (palworld_player_level{job=\"$job\",namespace=\"$namespace\"})",
+              "expr": "max without (pod, instance, container, endpoint, service,player_id) (palworld_player_level{job=\"$job\",namespace=\"$namespace\"})",
               "format": "time_series",
               "instant": false,
               "interval": "",
@@ -1120,7 +1120,7 @@ data:
             },
             {
               "editorMode": "code",
-              "expr": "max without (pod, instance, container, endpoint, service) (palworld_server_players_current{job=\"$job\",namespace=\"$namespace\"})",
+              "expr": "max without (pod, instance, container, endpoint, service,) (palworld_server_players_current{job=\"$job\",namespace=\"$namespace\"})",
               "legendFormat": "ACTIVE",
               "range": true,
               "refId": "A"

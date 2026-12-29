@@ -23,6 +23,7 @@ rules:
       - events
       - services
       - persistentvolumeclaims
+      - configmaps
     verbs:
       - get
       - list

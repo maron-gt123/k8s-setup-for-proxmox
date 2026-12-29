@@ -4,7 +4,7 @@ metadata:
   name: nginx-lb
 spec:
   type: LoadBalancer
-  loadBalancerIP: 172.0.0.0
+
   ports:
     - name: http-service
       port: 80
@@ -12,5 +12,6 @@ spec:
     - name: https-service
       port: 443
       targetPort: https
+
   selector:
     app: nginx

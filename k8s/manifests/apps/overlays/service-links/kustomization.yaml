@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: service-links
+resources:
+  # templates
+  - ../../templates/nginx
+  - html/index.html
+patches:
+  - path: deployment.yaml

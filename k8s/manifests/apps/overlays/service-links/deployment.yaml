@@ -13,7 +13,32 @@ spec:
               mountPath: /usr/share/nginx/html
               readOnly: true
 
+            - name: css
+              mountPath: /usr/share/nginx/html/css
+              readOnly: true
+
+            - name: js
+              mountPath: /usr/share/nginx/html/js
+              readOnly: true
+
       volumes:
         - name: html
           configMap:
             name: nginx-html
+            items:
+              - key: index.html
+                path: index.html
+
+        - name: css
+          configMap:
+            name: nginx-html
+            items:
+              - key: style.css
+                path: style.css
+
+        - name: js
+          configMap:
+            name: nginx-html
+            items:
+              - key: app.js
+                path: app.js

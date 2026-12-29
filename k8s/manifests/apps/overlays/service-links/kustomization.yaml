@@ -9,8 +9,8 @@ configMapGenerator:
   - name: nginx-html
     files:
       - index.html=web/index.html
-      - css/style.css=web/css/style.css
-      - js/app.js=web/js/app.js
+      - style.css=web/css/style.css
+      - app.js=web/js/app.js
 
 patches:
   - path: deployment.yaml

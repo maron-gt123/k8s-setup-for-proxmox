@@ -4,6 +4,6 @@ namespace: service-links
 resources:
   # templates
   - ../../templates/nginx
-  - html/index.html
+  - ./html/index-conf.yaml
 patches:
   - path: deployment.yaml

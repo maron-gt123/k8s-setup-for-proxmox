@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Homelab Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Personal Infrastructure</div>
+      <h1>Homelab Portal<span class="accent">.</span></h1>
+      <p class="subtitle">
+        Welcome to the infrastructure dashboard.<br>
+        All your services, in one place.
+      </p>
+      <div class="header-meta">
+        <span class="pill"><span class="dot"></span> Private Network</span>
+        <span class="pill">Kubernetes Cluster</span>
+        <span class="pill">192.168.15.0/24</span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="section-heading">
+          <div class="section-icon">☸️</div>
+          <div>
+            <h2>Kubernetes</h2>
+            <p>Cluster management & deployment</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <a class="card" href="http://192.168.15.60" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="service-icon">🚀</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>Argo CD</h3>
+            <p>GitOps continuous delivery and application management.</p>
+            <div class="address">192.168.15.60</div>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <div class="section-icon">📊</div>
+          <div>
+            <h2>Monitoring</h2>
+            <p>Metrics, observability & monitoring</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <a class="card" href="http://192.168.15.63" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="service-icon">📈</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>Grafana</h3>
+            <p>Monitoring dashboards and infrastructure visualization.</p>
+            <div class="address">192.168.15.63</div>
+          </a>
+
+          <a class="card" href="http://192.168.15.64:9090" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="service-icon">🔥</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>Prometheus</h3>
+            <p>Metrics collection, monitoring and PromQL queries.</p>
+            <div class="address">192.168.15.64:9090</div>
+          </a>
+
+          <a class="card" href="http://192.168.15.66/metrics" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="service-icon">🌐</span>
+              <span class="arrow">↗</span>
+            </div>
+            <h3>SNMP Exporter</h3>
+            <p>SNMP metrics endpoint for network device monitoring.</p>
+            <div class="address">192.168.15.66/metrics</div>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <div class="section-icon">🎮</div>
+          <div>
+            <h2>Game Servers</h2>
+            <p>Multiplayer game server endpoints</p>
+          </div>
+        </div>
+
+        <div class="game-grid">
+          <div class="game-card">
+            <h3>Palworld</h3>
+            <p>Haramis Server</p>
+            <div class="endpoint">
+              <span>192.168.15.206:8211 / UDP</span>
+              <button class="copy" data-copy="192.168.15.206:8211">COPY</button>
+            </div>
+            <div class="endpoint"><span>Query: 27015 / UDP</span></div>
+            <div class="endpoint"><span>API: 8212 / TCP</span></div>
+          </div>
+
+          <div class="game-card">
+            <h3>Palworld</h3>
+            <p>Shikasama Server</p>
+            <div class="endpoint">
+              <span>192.168.15.207:8211 / UDP</span>
+              <button class="copy" data-copy="192.168.15.207:8211">COPY</button>
+            </div>
+            <div class="endpoint"><span>Query: 27015 / UDP</span></div>
+            <div class="endpoint"><span>API: 8212 / TCP</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      HOMELAB PORTAL · PRIVATE NETWORK
+    </footer>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

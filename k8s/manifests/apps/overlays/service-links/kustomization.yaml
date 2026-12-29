@@ -4,6 +4,13 @@ namespace: service-links
 resources:
   # templates
   - ../../templates/nginx
-  - ./html/index-conf.yaml
+
+configMapGenerator:
+  - name: nginx-html
+    files:
+      - index.html=web/index.html
+      - css/style.css=web/css/style.css
+      - js/app.js=web/js/app.js
+
 patches:
   - path: deployment.yaml

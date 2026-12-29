@@ -1,11 +1,18 @@
-// Add a subtle, accessible click response to service cards.
-document.querySelectorAll(".service-card").forEach((card) => {
-  card.addEventListener("pointerdown", () => {
-    card.classList.add("is-pressed");
-  });
 
-  const release = () => card.classList.remove("is-pressed");
-  card.addEventListener("pointerup", release);
-  card.addEventListener("pointercancel", release);
-  card.addEventListener("pointerleave", release);
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const value = button.dataset.copy;
+    const original = button.textContent;
+
+    try {
+      await navigator.clipboard.writeText(value);
+      button.textContent = "COPIED";
+    } catch {
+      button.textContent = "FAILED";
+    }
+
+    setTimeout(() => {
+      button.textContent = original;
+    }, 1500);
+  });
 });

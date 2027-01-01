@@ -142,7 +142,7 @@ spec:
                   - targets: ['sql.maroncloud:9100']
                     labels:
                       server_name: 'sql-server'
-                  - targets: ['dns.maroncloud:9100']
+                  - targets: ['powerdns.maroncloud:9100']
                     labels:
                       server_name: 'dns-server'
                   - targets: ['nas.maroncloud:9100']
